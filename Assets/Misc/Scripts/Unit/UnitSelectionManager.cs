@@ -46,7 +46,11 @@ public class UnitSelectionManager : MonoBehaviour
 				{
 					MultiSelect(hit.collider.gameObject);
 				}
-				SelectByClicking(hit.collider.gameObject);
+				else
+				{
+					SelectByClicking(hit.collider.gameObject);
+
+				}
 			}
 			else // If we are not hitting clickable object
 			{
@@ -57,6 +61,23 @@ public class UnitSelectionManager : MonoBehaviour
 				}
 			}
 		}
+
+
+		if (Input.GetMouseButtonDown(1) && unitsSelected.Count > 0)
+		{
+			RaycastHit hit;
+			Ray ray = cam.ScreenPointToRay(Input.mousePosition);
+
+			// If we are hitting clickable object
+			if (Physics.Raycast(ray, out hit, Mathf.Infinity, ground))
+			{
+				groundMarker.transform.position = hit.point;
+				 
+				groundMarker.SetActive(false);
+				groundMarker.SetActive(true);
+			}
+		}
+
 	}
 
 	private void MultiSelect(GameObject unit)
@@ -64,11 +85,13 @@ public class UnitSelectionManager : MonoBehaviour
 		if(unitsSelected.Contains(unit) == false)
 		{
 			unitsSelected.Add(unit);
+			TriggerSelectionIndicator(unit, true);
 			EnableUnitMovement(unit, true);
 		}
 		else
 		{
 			EnableUnitMovement(unit, false);
+			TriggerSelectionIndicator(unit, false);
 			unitsSelected.Remove(unit);
 		}
 	}
@@ -78,7 +101,12 @@ public class UnitSelectionManager : MonoBehaviour
 		foreach(var unit in unitsSelected)
 		{
 			EnableUnitMovement(unit, false);
+			TriggerSelectionIndicator(unit, false);
+
 		}
+
+		groundMarker.SetActive(false);
+
 		unitsSelected.Clear();
 	}
 
@@ -87,12 +115,17 @@ public class UnitSelectionManager : MonoBehaviour
 		DeselectAll();
 
 		unitsSelected.Add(unit);
-
+		TriggerSelectionIndicator(unit, true);
 		EnableUnitMovement(unit,true);
 	}
 
 	private void EnableUnitMovement(GameObject unit, bool shouldMove)
 	{
 		unit.GetComponent<UnitMovement>().enabled = shouldMove;
+	}
+
+	private void TriggerSelectionIndicator(GameObject unit, bool isVisible)
+	{
+		unit.transform.GetChild(0).gameObject.SetActive(isVisible);
 	}
 }
