@@ -85,23 +85,21 @@ public class UnitSelectionManager : MonoBehaviour
 		if(unitsSelected.Contains(unit) == false)
 		{
 			unitsSelected.Add(unit);
-			TriggerSelectionIndicator(unit, true);
-			EnableUnitMovement(unit, true);
+			SelectUnit(unit, true);
 		}
 		else
 		{
-			EnableUnitMovement(unit, false);
-			TriggerSelectionIndicator(unit, false);
+			SelectUnit(unit, false);
 			unitsSelected.Remove(unit);
 		}
 	}
 
-	private void DeselectAll()
+	public void DeselectAll()
 	{
 		foreach(var unit in unitsSelected)
 		{
-			EnableUnitMovement(unit, false);
-			TriggerSelectionIndicator(unit, false);
+			SelectUnit(unit, false);
+
 
 		}
 
@@ -110,13 +108,16 @@ public class UnitSelectionManager : MonoBehaviour
 		unitsSelected.Clear();
 	}
 
+	private void SelectUnit(GameObject unit, bool IsSelected)
+	{
+		TriggerSelectionIndicator(unit, IsSelected);
+		EnableUnitMovement(unit, IsSelected);
+	}
 	private void SelectByClicking(GameObject unit)
 	{
 		DeselectAll();
-
 		unitsSelected.Add(unit);
-		TriggerSelectionIndicator(unit, true);
-		EnableUnitMovement(unit,true);
+		SelectUnit(unit, true);
 	}
 
 	private void EnableUnitMovement(GameObject unit, bool shouldMove)
@@ -127,5 +128,14 @@ public class UnitSelectionManager : MonoBehaviour
 	private void TriggerSelectionIndicator(GameObject unit, bool isVisible)
 	{
 		unit.transform.GetChild(0).gameObject.SetActive(isVisible);
+	}
+
+	internal void DragSelect(GameObject unit)
+	{
+		if(unitsSelected.Contains(unit)== false)
+		{
+			unitsSelected.Add(unit);
+			SelectUnit(unit, true);
+		}
 	}
 }

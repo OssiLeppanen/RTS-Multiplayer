@@ -255,7 +255,7 @@ GameObject:
   - component: {fileID: 5792250253652151795}
   - component: {fileID: 3456484468000023513}
   - component: {fileID: 3985488368655657537}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: Cylinder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
