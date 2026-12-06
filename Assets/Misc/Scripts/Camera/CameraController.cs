@@ -16,6 +16,7 @@ public class RTSCameraController : MonoBehaviour
 	Vector3 newPosition;
 	Vector3 dragStartPosition;
 	Vector3 dragCurrentPosition;
+	Vector3 dragStartCameraPosition;
 
 	[Header("Optional Functionality")]
 	[SerializeField] bool moveWithKeyboad;
@@ -30,6 +31,7 @@ public class RTSCameraController : MonoBehaviour
 
 	[Header("Edge Scrolling Movement")]
 	[SerializeField] float edgeSize = 50f;
+	[SerializeField] float edgeScrollSpeed = 0.03f;
 	bool isCursorSet = false;
 	public Texture2D cursorArrowUp;
 	public Texture2D cursorArrowDown;
@@ -119,7 +121,7 @@ public class RTSCameraController : MonoBehaviour
 			// Move Right
 			if (Input.mousePosition.x > Screen.width - edgeSize)
 			{
-				newPosition += (transform.right * movementSpeed);
+				newPosition += (transform.right * edgeScrollSpeed);
 				ChangeCursor(CursorArrow.RIGHT);
 				isCursorSet = true;
 			}
@@ -127,7 +129,7 @@ public class RTSCameraController : MonoBehaviour
 			// Move Left
 			else if (Input.mousePosition.x < edgeSize)
 			{
-				newPosition += (transform.right * -movementSpeed);
+				newPosition += (transform.right * -edgeScrollSpeed);
 				ChangeCursor(CursorArrow.LEFT);
 				isCursorSet = true;
 			}
@@ -135,7 +137,7 @@ public class RTSCameraController : MonoBehaviour
 			// Move Up
 			else if (Input.mousePosition.y > Screen.height - edgeSize)
 			{
-				newPosition += (transform.forward * movementSpeed);
+				newPosition += (transform.forward * edgeScrollSpeed);
 				ChangeCursor(CursorArrow.UP);
 				isCursorSet = true;
 			}
@@ -143,7 +145,7 @@ public class RTSCameraController : MonoBehaviour
 			// Move Down
 			else if (Input.mousePosition.y < edgeSize)
 			{
-				newPosition += (transform.forward * -movementSpeed);
+				newPosition += (transform.forward * -edgeScrollSpeed);
 				ChangeCursor(CursorArrow.DOWN);
 				isCursorSet = true;
 			}
@@ -204,12 +206,14 @@ public class RTSCameraController : MonoBehaviour
 			if (plane.Raycast(ray, out entry))
 			{
 				dragStartPosition = ray.GetPoint(entry);
+				dragStartCameraPosition = transform.position;
 			}
 		}
 		if (Input.GetMouseButton(2) && EventSystem.current.IsPointerOverGameObject() == false)
 		{
 			Plane plane = new Plane(Vector3.up, Vector3.zero);
 			Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+			ray.origin += dragStartCameraPosition - transform.position;
 
 			float entry;
 
@@ -217,7 +221,7 @@ public class RTSCameraController : MonoBehaviour
 			{
 				dragCurrentPosition = ray.GetPoint(entry);
 
-				newPosition = transform.position + dragStartPosition - dragCurrentPosition;
+				newPosition = dragStartCameraPosition + dragCurrentPosition - dragStartPosition;
 			}
 		}
 	}
