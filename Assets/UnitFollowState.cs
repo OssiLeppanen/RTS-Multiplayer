@@ -21,26 +21,30 @@ public class UnitFollowState : StateMachineBehaviour
 		if (attackController.targetToAttack == null)
 		{
 			animator.SetBool("isFollow", false);
+			return;
+		}
+		else
+		{
+			if(animator.transform.GetComponent<UnitMovement>().isCommandedToMove == false)
+			{
+				// Moving
+				agent.SetDestination(attackController.targetToAttack.position);
+				animator.transform.LookAt(attackController.targetToAttack);
+
+				//// Should Unit transition to attack state?
+				//float distancefromTarget = Vector3.Distance(attackController.targetToAttack.position, animator.transform.position);
+				//agent.SetDestination(animator.transform.position);
+
+				//if(distancefromTarget < attackingDistance)
+				//{
+				//	animator.SetBool("isAttacking" , true); // Move to attacking state
+				//}
+
+			}
 		}
 
-		// Moving
-		agent.SetDestination(attackController.targetToAttack.position);
-		animator.transform.LookAt(attackController.targetToAttack);
-
-		//// Should Unit transition to attack state?
-		//float distancefromTarget = Vector3.Distance(attackController.targetToAttack.position, animator.transform.position);
-
-		//if(distancefromTarget < attackingDistance)
-		//{
-		//	animator.SetBool("isAttacking" , true); // Move to attacking state
-		//}
 
 
 	}
 
-
-	public override void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
-	{
-		agent.SetDestination(animator.transform.position);
-	}
 }

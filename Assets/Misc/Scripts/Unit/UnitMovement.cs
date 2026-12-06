@@ -8,6 +8,7 @@ public class UnitMovement : NetworkBehaviour
 
 	public LayerMask ground;
 
+	public bool isCommandedToMove;
 	private void Start()
 	{
 		scenecamera = Camera.main;
@@ -22,6 +23,7 @@ public class UnitMovement : NetworkBehaviour
 			Ray ray = scenecamera.ScreenPointToRay(Input.mousePosition);
 			if (Physics.Raycast(ray, out hit, Mathf.Infinity, ground))
 			{
+				isCommandedToMove = true;
 				if (IsSpawned)
 				{
 					RequestMoveRpc(hit.point);
@@ -34,7 +36,10 @@ public class UnitMovement : NetworkBehaviour
 				}
 			}
 		}
-
+		if(agent.hasPath == false || agent.remainingDistance <= agent.stoppingDistance )
+		{
+			isCommandedToMove=false;
+		}
 	}
 
 	[Rpc(SendTo.Server)]
