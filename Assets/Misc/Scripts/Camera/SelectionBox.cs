@@ -13,6 +13,7 @@ public class SelectionBox : MonoBehaviour
 
 	Vector2 startPosition;
 	Vector2 endPosition;
+	bool isDragging;
 
 	private void Start()
 	{
@@ -28,6 +29,7 @@ public class SelectionBox : MonoBehaviour
 		if (Input.GetMouseButtonDown(0))
 		{
 			startPosition = Input.mousePosition;
+			isDragging = false;
 
 			// For selection the Units
 			selectionBox = new Rect();
@@ -36,21 +38,24 @@ public class SelectionBox : MonoBehaviour
 		// When Dragging
 		if (Input.GetMouseButton(0))
 		{
-			if(boxVisual.rect.width > 0 || boxVisual.rect.height > 0)
-			{
-				UnitSelectionManager.Instance.DeselectAll();
-				SelectUnits();
-			}
-			UnitSelectionManager.Instance.DeselectAll();
 			endPosition = Input.mousePosition;
-			DrawVisual();
-			DrawSelection();
+			isDragging |= (endPosition - startPosition).sqrMagnitude >= 5f * 5f;
+			if (isDragging)
+			{
+				DrawVisual();
+			}
 		}
 
 		// When Releasing
 		if (Input.GetMouseButtonUp(0))
 		{
-			SelectUnits();
+			endPosition = Input.mousePosition;
+			if (isDragging || (endPosition - startPosition).sqrMagnitude >= 5f * 5f)
+			{
+				DrawSelection();
+				UnitSelectionManager.Instance.DeselectAll();
+				SelectUnits();
+			}
 
 			startPosition = Vector2.zero;
 			endPosition = Vector2.zero;
