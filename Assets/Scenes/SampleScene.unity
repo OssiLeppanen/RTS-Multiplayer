@@ -956,7 +956,7 @@ GameObject:
   - component: {fileID: 901931338}
   m_Layer: 0
   m_Name: Enemy
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1520,7 +1520,7 @@ Transform:
   m_GameObject: {fileID: 2084075062}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.38268343, z: 0, w: 0.92387956}
-  m_LocalPosition: {x: -148.16, y: -0, z: -151.24}
+  m_LocalPosition: {x: -151.85, y: 3.63, z: -153.49}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1547,7 +1547,7 @@ MonoBehaviour:
   fastSpeed: 0.05
   normalSpeed: 0.01
   movementSensitivity: 1
-  edgeSize: 50
+  edgeSize: 25
   edgeScrollSpeed: 0.06
   cursorArrowUp: {fileID: 2800000, guid: b9dbcb4b615a5e5479573717991a1f6d, type: 3}
   cursorArrowDown: {fileID: 2800000, guid: bc7c5cbb418c7d34c9e9d20f2397ba26, type: 3}
@@ -1600,6 +1600,10 @@ PrefabInstance:
     - target: {fileID: 1333270138711285559, guid: fa729ee254c5a96418278cb813eb71e7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7687389148961577315, guid: fa729ee254c5a96418278cb813eb71e7, type: 3}
+      propertyPath: m_Radius
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 7687389148961577315, guid: fa729ee254c5a96418278cb813eb71e7, type: 3}
       propertyPath: m_StoppingDistance

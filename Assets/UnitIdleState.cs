@@ -16,7 +16,7 @@ public class UnitIdleState : StateMachineBehaviour
         // Check if there is target
         if(attackController.targetToAttack != null)
         {
-            animator.SetBool("isFollowing", true);
+            animator.SetBool("isFollow", true);
         }
     }
 
