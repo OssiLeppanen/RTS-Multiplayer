@@ -2,7 +2,9 @@ using UnityEngine;
 
 public class GoldCollect : MonoBehaviour
 {
-    bool haveGold = false;
+	public Material GoldMat;
+	public Material NoGoldMat;
+	public bool haveGold = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -14,12 +16,26 @@ public class GoldCollect : MonoBehaviour
 	void Update()
     {
         
+
     }
 	private void OnTriggerEnter(Collider other)
 	{
-        if (haveGold && other.GetComponent<>)
+        BaseScriipt baseScriipt = other.GetComponent<BaseScriipt>();
+        if (haveGold && baseScriipt != null)
         {
-
+            haveGold = false;
+			SetNoGoldMaterial();
         }
+	}
+
+	public void SetGoldMaterial()
+	{
+		GetComponent<MeshRenderer>().sharedMaterial = GoldMat;
+
+	}
+	public void SetNoGoldMaterial()
+	{
+		GetComponent<MeshRenderer>().sharedMaterial = NoGoldMat;
+
 	}
 }
