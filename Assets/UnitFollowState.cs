@@ -31,14 +31,14 @@ public class UnitFollowState : StateMachineBehaviour
 				agent.SetDestination(attackController.targetToAttack.position);
 				animator.transform.LookAt(attackController.targetToAttack);
 
-				//// Should Unit transition to attack state?
-				//float distancefromTarget = Vector3.Distance(attackController.targetToAttack.position, animator.transform.position);
-				//agent.SetDestination(animator.transform.position);
+				// Should Unit transition to attack state?
+				float distancefromTarget = Vector3.Distance(attackController.targetToAttack.position, animator.transform.position);
 
-				//if(distancefromTarget < attackingDistance)
-				//{
-				//	animator.SetBool("isAttacking" , true); // Move to attacking state
-				//}
+				if (distancefromTarget < attackingDistance)
+				{
+					agent.SetDestination(animator.transform.position);
+					animator.SetBool("isAttacking", true); // Move to attacking state
+				}
 
 			}
 		}
