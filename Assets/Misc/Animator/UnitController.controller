@@ -60,12 +60,14 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b518f0e84d5275741b722d202b424d1d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
   stopAttackingDistance: 1.2
+  attackRate: 2
+  attackTimer: 0
 --- !u!114 &-4185541876549022864
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -73,7 +75,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4017a420d6c8cce4280f096f6c97e37d, type: 3}
   m_Name: 

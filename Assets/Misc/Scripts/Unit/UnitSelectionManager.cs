@@ -14,7 +14,7 @@ public class UnitSelectionManager : MonoBehaviour
 	public LayerMask clickable;
 	public LayerMask ground;
 	public LayerMask attackable;
-	bool attackCursorVisible = false;
+	//bool attackCursorVisible = false;
 	public GameObject groundMarker;
 
 	private Camera cam;
@@ -93,7 +93,7 @@ public class UnitSelectionManager : MonoBehaviour
 			if (Physics.Raycast(ray, out hit, Mathf.Infinity, attackable))
 			{
 				Debug.Log("Enemy Hovered with mouse");
-				attackCursorVisible = true;
+				//attackCursorVisible = true;
 
 				if (Input.GetMouseButtonDown(1))
 				{
@@ -111,7 +111,7 @@ public class UnitSelectionManager : MonoBehaviour
 		}
 		else
 		{
-			attackCursorVisible = false;
+			//attackCursorVisible = false;
 		}
 
 	}
