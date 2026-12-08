@@ -4,6 +4,17 @@ using UnityEngine;
 public class NetworkStartUI : MonoBehaviour
 {
 	private GUIStyle winnerStyle;
+	private RelayManager relayManager;
+	private string joinCode = "";
+
+	private void Awake()
+	{
+		relayManager = GetComponent<RelayManager>();
+		if(relayManager == null)
+		{
+			relayManager = gameObject.AddComponent<RelayManager>();
+		}
+	}
 
 	private void OnGUI()
 	{
@@ -62,10 +73,55 @@ public class NetworkStartUI : MonoBehaviour
 			GUI.Box(winnerBox, $"Base {winningBase} wins", winnerStyle);
 		}
 
-		if (!NetworkManager.Singleton.IsClient && !NetworkManager.Singleton.IsServer)
+		DrawRelayMenu(NetworkManager.Singleton, x, y, w, h);
+	}
+
+	private void DrawRelayMenu(NetworkManager manager, float x, float y, float w, float h)
+	{
+		if(manager.IsHost && relayManager.HostCode != "")
 		{
-			if (GUI.Button(new Rect(x, y, w, h), "Host")) NetworkManager.Singleton.StartHost();
-			if (GUI.Button(new Rect(x, y + h + 10, w, h), "Client")) NetworkManager.Singleton.StartClient();
+			GUI.Label(new Rect(x, y, w, 22), "Share this join code");
+			GUI.TextField(new Rect(x, y + 24, w - 76, 26), relayManager.HostCode);
+			if(GUI.Button(new Rect(x + w - 70, y + 24, 70, 26), "Copy"))
+			{
+				GUIUtility.systemCopyBuffer = relayManager.HostCode;
+			}
+			return;
+		}
+
+		if(manager.IsListening)
+		{
+			if(!manager.IsConnectedClient)
+			{
+				GUI.Label(new Rect(x, y, w, h), "Connecting to host...");
+			}
+			return;
+		}
+
+		bool previousEnabled = GUI.enabled;
+		GUI.enabled = previousEnabled && !relayManager.IsBusy;
+		if(GUI.Button(new Rect(x, y, w, h), "Host"))
+		{
+			relayManager.StartRelay();
+		}
+
+		GUI.Label(new Rect(x, y + h + 8, w, 22), "Enter join code");
+		joinCode = GUI.TextField(new Rect(x, y + h + 32, w, 28), joinCode);
+		if(GUI.Button(new Rect(x, y + h + 66, w, h), "Join"))
+		{
+			relayManager.JoinRelay(joinCode);
+		}
+		GUI.enabled = previousEnabled;
+
+		string status = relayManager.Status;
+		if(string.IsNullOrEmpty(status))
+		{
+			status = manager.DisconnectReason;
+		}
+
+		if(!string.IsNullOrEmpty(status))
+		{
+			GUI.Label(new Rect(x, y + h + 70 + h, w + 160, 30), status);
 		}
 	}
 
