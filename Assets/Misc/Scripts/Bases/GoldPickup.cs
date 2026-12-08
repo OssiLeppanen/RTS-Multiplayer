@@ -1,47 +1,42 @@
 using UnityEngine;
 using TMPro;
-using System;
+
 public class GoldPickup : MonoBehaviour
 {
 	[SerializeField] private TMP_Text goldLabed;
 
-	private float goldAmount = 10;
-
-	private void Start()
+	private void OnEnable()
 	{
+		GoldCollect.GoldChanged += UpdateGoldLabel;
 		UpdateGoldLabel();
+	}
+
+	private void OnDisable()
+	{
+		GoldCollect.GoldChanged -= UpdateGoldLabel;
 	}
 
 	private void UpdateGoldLabel()
 	{
+		int goldAmount = GoldCollect.StartingGold;
+		GoldCollect match = GoldCollect.Match;
+		if(match != null)
+		{
+			goldAmount = match.GetPileGold();
+		}
+
 		goldLabed.text = $"Gold {goldAmount}";
 	}
 
 	private void OnTriggerEnter(Collider other)
 	{
-		if(other.isTrigger)
+		GoldCollect match = GoldCollect.Match;
+		if(other.isTrigger || match == null || !match.IsServer)
 		{
 			return;
 		}
 
 		GoldCollect unit = other.GetComponent<GoldCollect>();
-
-		if(unit == null)
-		{
-			return;
-		}
-		if(goldAmount == 0)
-		{
-			Destroy(gameObject);
-		}
-		if(goldAmount > 0 && !unit.haveGold)
-		{
-			--goldAmount;
-			unit.haveGold = true;
-			unit.SetGoldMaterial();
-			UpdateGoldLabel();
-
-		}
+		match.TryCollect(unit);
 	}
-
 }

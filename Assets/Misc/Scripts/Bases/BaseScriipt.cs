@@ -5,43 +5,52 @@ public class BaseScriipt : MonoBehaviour
 {
 	[SerializeField] private TMP_Text goldLabed;
 
-	private float goldAmount = 0;
+	private int baseNumber;
 
-
-
-	private void Start()
+	private void Awake()
 	{
+		if(gameObject.name == "Base1")
+		{
+			baseNumber = 1;
+		}
+		else if(gameObject.name == "Base2")
+		{
+			baseNumber = 2;
+		}
+	}
+
+	private void OnEnable()
+	{
+		GoldCollect.GoldChanged += UpdateGoldLabel;
 		UpdateGoldLabel();
+	}
+
+	private void OnDisable()
+	{
+		GoldCollect.GoldChanged -= UpdateGoldLabel;
 	}
 
 	private void OnTriggerEnter(Collider other)
 	{
-		if (other.isTrigger)
+		GoldCollect match = GoldCollect.Match;
+		if(other.isTrigger || baseNumber == 0 || match == null || !match.IsServer)
 		{
 			return;
 		}
 
 		GoldCollect unit = other.GetComponent<GoldCollect>();
-
-		if (unit == null)
-		{
-			return;
-		}
-		if (goldAmount == 10)
-		{
-			// Win con
-		}
-		if (goldAmount < 10 && unit.haveGold)
-		{
-			++goldAmount;
-			unit.haveGold = false;
-			unit.SetNoGoldMaterial();
-			UpdateGoldLabel();
-
-		}
+		match.TryDeposit(unit, baseNumber);
 	}
+
 	private void UpdateGoldLabel()
 	{
+		int goldAmount = 0;
+		GoldCollect match = GoldCollect.Match;
+		if(baseNumber != 0 && match != null)
+		{
+			goldAmount = match.GetBaseGold(baseNumber);
+		}
+
 		goldLabed.text = $"Gold {goldAmount}";
 	}
 }

@@ -17,7 +17,7 @@ public class UnitMovement : NetworkBehaviour
 
 	public override void OnNetworkSpawn()
 	{
-		if(IsClient && IsOwner && scenecamera != null)
+		if(IsLocalPlayer && scenecamera != null)
 		{
 			RTSCameraController cameraController = scenecamera.GetComponentInParent<RTSCameraController>();
 
@@ -63,7 +63,6 @@ public class UnitMovement : NetworkBehaviour
 	[Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
 	private void RequestMoveRpc(Vector3 destination)
 	{
-		Debug.Log($"Host received a move order for {name}");
 		agent.SetDestination(destination);
 	}
 }
