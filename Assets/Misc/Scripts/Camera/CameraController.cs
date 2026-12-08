@@ -57,6 +57,18 @@ public class RTSCameraController : MonoBehaviour
 		movementSpeed = normalSpeed;
 	}
 
+	public void CenterOn(Vector3 position)
+	{
+		Ray ray = Camera.main.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
+		Plane plane = new Plane(Vector3.up, position);
+
+		if(plane.Raycast(ray, out float distance))
+		{
+			transform.position += position - ray.GetPoint(distance);
+			newPosition = transform.position;
+		}
+	}
+
 	private void Update()
 	{
 		// Allow Camera to follow Target

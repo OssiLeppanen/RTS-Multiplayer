@@ -12,7 +12,12 @@ public class Unit : MonoBehaviour
 
 	private void OnDestroy()
     {
-        UnitSelectionManager.Instance.allUnitsList.Remove(gameObject);
+		UnitSelectionManager manager = UnitSelectionManager.Instance;
+		if(manager != null)
+		{
+			manager.allUnitsList.Remove(gameObject);
+			manager.unitsSelected.Remove(gameObject);
+		}
 
 	}
 }

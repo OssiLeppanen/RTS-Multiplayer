@@ -45,13 +45,19 @@ public class UnitSelectionManager : MonoBehaviour
 			// If we are hitting clickable object
 			if (Physics.Raycast(ray, out hit, Mathf.Infinity, clickable))
 			{
+				UnitMovement movement = hit.collider.GetComponentInParent<UnitMovement>();
+				if(movement == null)
+				{
+					return;
+				}
+
 				if(Input.GetKey(KeyCode.LeftShift))
 				{
-					MultiSelect(hit.collider.gameObject);
+					MultiSelect(movement.gameObject);
 				}
 				else
 				{
-					SelectByClicking(hit.collider.gameObject);
+					SelectByClicking(movement.gameObject);
 
 				}
 			}
@@ -131,6 +137,11 @@ public class UnitSelectionManager : MonoBehaviour
 
 	private void MultiSelect(GameObject unit)
 	{
+		if(!CanSelectUnit(unit))
+		{
+			return;
+		}
+
 		if(unitsSelected.Contains(unit) == false)
 		{
 			unitsSelected.Add(unit);
@@ -164,6 +175,11 @@ public class UnitSelectionManager : MonoBehaviour
 	}
 	private void SelectByClicking(GameObject unit)
 	{
+		if(!CanSelectUnit(unit))
+		{
+			return;
+		}
+
 		DeselectAll();
 		unitsSelected.Add(unit);
 		SelectUnit(unit, true);
@@ -181,10 +197,21 @@ public class UnitSelectionManager : MonoBehaviour
 
 	internal void DragSelect(GameObject unit)
 	{
+		if(!CanSelectUnit(unit))
+		{
+			return;
+		}
+
 		if(unitsSelected.Contains(unit)== false)
 		{
 			unitsSelected.Add(unit);
 			SelectUnit(unit, true);
 		}
+	}
+
+	private bool CanSelectUnit(GameObject unit)
+	{
+		UnitMovement movement = unit.GetComponent<UnitMovement>();
+		return movement != null && (!movement.IsSpawned || movement.IsOwner);
 	}
 }
