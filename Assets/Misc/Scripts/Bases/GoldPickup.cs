@@ -26,7 +26,7 @@ public class GoldPickup : MonoBehaviour
 
 		GoldCollect unit = other.GetComponent<GoldCollect>();
 
-		if(unit != null)
+		if(unit == null)
 		{
 			return;
 		}
@@ -34,7 +34,7 @@ public class GoldPickup : MonoBehaviour
 		{
 			Destroy(gameObject);
 		}
-		if(goldAmount < 0 && !unit.haveGold)
+		if(goldAmount > 0 && !unit.haveGold)
 		{
 			--goldAmount;
 			unit.haveGold = true;

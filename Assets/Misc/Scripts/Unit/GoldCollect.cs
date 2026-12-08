@@ -9,6 +9,7 @@ public class GoldCollect : MonoBehaviour
     void Start()
     {
         haveGold = false;
+		SetNoGoldMaterial();
 
 	}
 
@@ -18,15 +19,6 @@ public class GoldCollect : MonoBehaviour
         
 
     }
-	private void OnTriggerEnter(Collider other)
-	{
-        BaseScriipt baseScriipt = other.GetComponent<BaseScriipt>();
-        if (haveGold && baseScriipt != null)
-        {
-            haveGold = false;
-			SetNoGoldMaterial();
-        }
-	}
 
 	public void SetGoldMaterial()
 	{

@@ -23,7 +23,7 @@ public class BaseScriipt : MonoBehaviour
 
 		GoldCollect unit = other.GetComponent<GoldCollect>();
 
-		if (unit != null)
+		if (unit == null)
 		{
 			return;
 		}
